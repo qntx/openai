@@ -604,7 +604,7 @@
 
     "@x402/hedera": ["@x402/hedera@2.28.0", "", { "dependencies": { "@hiero-ledger/proto": "2.31.0", "@hiero-ledger/sdk": "2.85.0", "@x402/core": "~2.28.0" } }, "sha512-zHLBxc961sF6GweL9FFdhrj98faPwdNLv3Ifp5PkVZxu/SaSa+J4slinzPu3GMHxRlYRhVMHFdfv8QmS9l9M+Q=="],
 
-    "@x402/keeta": ["@x402/keeta@2.31.0", "", { "dependencies": { "@keetanetwork/anchor": "^0.0.77", "@keetanetwork/keetanet-client": "^0.18.1", "@x402/core": "~2.31.0" } }, "sha512-rFtfP0umQE1J4diX+X0RPTXJNF3nBv7rR4Q44YyRzpXg7NtGzgcCtPS7cVTWDQy4XEYhdMak49/0OqkzEFI5lA=="],
+    "@x402/keeta": ["@x402/keeta@2.32.0", "", { "dependencies": { "@keetanetwork/anchor": "^0.0.77", "@keetanetwork/keetanet-client": "^0.18.1", "@x402/core": "~2.32.0" } }, "sha512-+BbNyckx1k7/BmmwE/wimJ0MyuCLOqwd/OLv3YFnh8rbWVc7bIYa/XAvB9Vh1i+ovcWO5fpmDneYauqFtnqRIA=="],
 
     "@x402/near": ["@x402/near@2.32.0", "", { "dependencies": { "@near-js/crypto": "^2.5.1", "@near-js/providers": "^2.5.1", "@near-js/signers": "^2.5.1", "@near-js/transactions": "^2.5.1", "@near-js/utils": "^2.5.1", "@noble/hashes": "^1.8.0", "@x402/core": "~2.32.0", "borsh": "1.0.0" } }, "sha512-o1sV6UUjr+f+aaX582CMeyFe2AmDu5c3OSKIXvPVTQ4bNmne7Rtfzpac2jqQiT4U+7SrQk3usMKms7ca9Merag=="],
 
@@ -1616,7 +1616,7 @@
 
     "@x402/hedera/@x402/core": ["@x402/core@2.28.0", "", { "dependencies": { "zod": "^3.24.2" } }, "sha512-Da/7zKxCKqpBoB4Msc9tFgkAv7tJTD8nG+DSSm+QdXAyJS4PQsmgVSKe17rDJTtlu0pwNbLcOje6MyQ6kaDkig=="],
 
-    "@x402/keeta/@x402/core": ["@x402/core@2.31.0", "", { "dependencies": { "zod": "^4.6.6" } }, "sha512-7ToCOwHfftfFEERW5Mp6Fc5U1+JrtCLTkbQnEVsBl13IutltP9lWIBYi/J+zy8vQWaLUmACq8A2qywzdt/RRIQ=="],
+    "@x402/keeta/@x402/core": ["@x402/core@2.32.0", "", { "dependencies": { "zod": "^4.6.6" } }, "sha512-HyS8vbaR3XP79EIATKGMt8eL0Ql46yrfVDrtv1Inmlx4qJl4NU61cJmTh/pSGOCJIeb7ETNhWR/GQ4XsWZcQIA=="],
 
     "@x402/near/@x402/core": ["@x402/core@2.32.0", "", { "dependencies": { "zod": "^4.6.6" } }, "sha512-HyS8vbaR3XP79EIATKGMt8eL0Ql46yrfVDrtv1Inmlx4qJl4NU61cJmTh/pSGOCJIeb7ETNhWR/GQ4XsWZcQIA=="],
 
