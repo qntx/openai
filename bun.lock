@@ -612,7 +612,7 @@
 
     "@x402/svm": ["@x402/svm@2.32.0", "", { "dependencies": { "@noble/hashes": "^1.8.0", "@solana-program/compute-budget": "^0.18.0", "@solana-program/token": "^0.16.0", "@solana-program/token-2022": "^0.16.0", "@solana/program-client-core": "^8.0.0", "@x402/core": "~2.32.0" }, "peerDependencies": { "@solana/kit": ">=8.0.0" } }, "sha512-Nz0l1IcV3FXvrQumFroSC4zJFJLpSeJpce6AzUXfwlWozvZDCkDxKxEy+GWJTwUifkLG5yGM6cao1zrR0Ax/4w=="],
 
-    "@x402/tvm": ["@x402/tvm@2.31.0", "", { "dependencies": { "@ton/core": "^0.63.1", "@ton/crypto": "^3.3.0", "@x402/core": "~2.31.0" } }, "sha512-naqw5VpRlr3hs+Tq0egs7Cq3mVAjewttNsOy7YZWBtOdWQVeSZK7NGNzEyS2XNxnfBfV3EQ3Ntl0MqKYQ2Pe4w=="],
+    "@x402/tvm": ["@x402/tvm@2.33.0", "", { "dependencies": { "@ton/core": "^0.63.1", "@ton/crypto": "^3.3.0", "@x402/core": "~2.33.0" } }, "sha512-BieZiKYOCaffi26iPeunlUVALyVSuc5v9YRLGFOZDkpW8udaG3GZVDLZXLEJi+Fkxlbewvz2N9FYZNQsVslEjg=="],
 
     "@x402/xrpl": ["@x402/xrpl@2.32.0", "", { "dependencies": { "@x402/core": "~2.32.0", "xrpl": "^4.6.0" } }, "sha512-wM6lJBY3Zedo9bWA/nmwKAQVJcAAUzed/Qt0urqLbbHPkrFmLNOZHFyMkvHjB8T7IzZrhm1y9BMobmdrBEcvOw=="],
 
@@ -1626,7 +1626,7 @@
 
     "@x402/svm/@x402/core": ["@x402/core@2.32.0", "", { "dependencies": { "zod": "^4.6.6" } }, "sha512-HyS8vbaR3XP79EIATKGMt8eL0Ql46yrfVDrtv1Inmlx4qJl4NU61cJmTh/pSGOCJIeb7ETNhWR/GQ4XsWZcQIA=="],
 
-    "@x402/tvm/@x402/core": ["@x402/core@2.31.0", "", { "dependencies": { "zod": "^4.6.6" } }, "sha512-7ToCOwHfftfFEERW5Mp6Fc5U1+JrtCLTkbQnEVsBl13IutltP9lWIBYi/J+zy8vQWaLUmACq8A2qywzdt/RRIQ=="],
+    "@x402/tvm/@x402/core": ["@x402/core@2.33.0", "", { "dependencies": { "zod": "^4.6.6" } }, "sha512-F25PMAxQjcxvqg9ZqpQlyevOhvY2nRRkXBaRIP02wnG2fmVKjEMjChW3t22QBom8HmLolUJf3JfKNW+BmjPqHA=="],
 
     "@x402/xrpl/@x402/core": ["@x402/core@2.32.0", "", { "dependencies": { "zod": "^4.6.6" } }, "sha512-HyS8vbaR3XP79EIATKGMt8eL0Ql46yrfVDrtv1Inmlx4qJl4NU61cJmTh/pSGOCJIeb7ETNhWR/GQ4XsWZcQIA=="],
 
