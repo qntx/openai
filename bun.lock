@@ -590,13 +590,13 @@
 
     "@voidzero-dev/vite-plus-win32-x64-msvc": ["@voidzero-dev/vite-plus-win32-x64-msvc@1.7.0", "", { "os": "win32", "cpu": "x64" }, "sha512-eA/Lg7eQTLwTiNhGBav9Lik6qiTSv8IPAETIziGgjNjEiTviCcFHNFlUyDOIFTY7uIWraGgMl8THY3zPnikoRg=="],
 
-    "@x402/aptos": ["@x402/aptos@2.29.0", "", { "dependencies": { "@aptos-labs/ts-sdk": "^5.2.1", "@x402/core": "~2.29.0" } }, "sha512-tEVzMPTKfemK+5OlpEPxguW+yzNi1+auin6B0Q7Gxooynv8dO1CxCqQDNFF6j8dLNmnNig/6Fmpi0mK5EWlxiw=="],
+    "@x402/aptos": ["@x402/aptos@2.33.0", "", { "dependencies": { "@aptos-labs/ts-sdk": "^5.2.1", "@x402/core": "~2.33.0" } }, "sha512-ftDdXYAczicyUouorx0jDGTJJWjZR4n1Bx0HEPX4aAywds1Z/GFroiOzzqYlibvJcILTUk9+6icGu9gnZ/0kRg=="],
 
     "@x402/avm": ["@x402/avm@2.30.0", "", { "dependencies": { "@algorandfoundation/algokit-utils": "10.0.0-alpha.46", "@x402/core": "~2.30.0" } }, "sha512-yePRvMHlqbJgvAEGq+di97EFbdOfSvS5O4jl0wGkL0I75qF6UGQf91enXE5vsdNklugzNeJRE7VCJL/GHYX1fg=="],
 
     "@x402/concordium": ["@x402/concordium@2.28.0", "", { "dependencies": { "@concordium/web-sdk": "^12.0.0", "@x402/core": "~2.28.0" } }, "sha512-EF2Rnu0hbkF698rpcW5+5FpglM34XxD8dCAN/uoF6vvtZDeBGCac5vuw2q4h4BUKS5C/BvIYl52lWiFn3NkLLw=="],
 
-    "@x402/core": ["@x402/core@2.29.0", "", { "dependencies": { "zod": "^4.6.6" } }, "sha512-fkS0JqVwHgczteDlwItLRipOlIzm28U9HWLvYnYpnNbfmepoBT/4ux7LjrR0xGD51JHoC8/r+Qo7uCfoAQYeuw=="],
+    "@x402/core": ["@x402/core@2.33.0", "", { "dependencies": { "zod": "^4.6.6" } }, "sha512-F25PMAxQjcxvqg9ZqpQlyevOhvY2nRRkXBaRIP02wnG2fmVKjEMjChW3t22QBom8HmLolUJf3JfKNW+BmjPqHA=="],
 
     "@x402/evm": ["@x402/evm@2.32.0", "", { "dependencies": { "@x402/core": "~2.32.0", "viem": "^2.48.11", "zod": "^4.6.6" } }, "sha512-dgsBYsUGs2Qem2NVV5QkhpyWJ4dssigE4LJ662LKcN1+9PKxBbX2Q5l2dpzkmHmXXzUoyapG5yBkYhMkckRZ7Q=="],
 
