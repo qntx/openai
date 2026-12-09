@@ -10,7 +10,7 @@
       },
       "devDependencies": {
         "@concordium/web-sdk": "^12.0.2",
-        "@keetanetwork/keetanet-client": "^0.18.4",
+        "@keetanetwork/keetanet-client": "^0.19.7",
         "@scure/base": "^2.3.0",
         "@solana/kit": "^8.0.0",
         "@ton/crypto": "^3.3.0",
@@ -34,7 +34,7 @@
       },
       "peerDependencies": {
         "@concordium/web-sdk": "^12.0.2",
-        "@keetanetwork/keetanet-client": "^0.18.4",
+        "@keetanetwork/keetanet-client": "^0.19.7",
         "@scure/base": ">=1.2.6",
         "@solana/kit": ">=5.1.0",
         "@ton/crypto": "^3.3.0",
@@ -172,11 +172,11 @@
 
     "@keetanetwork/anchor": ["@keetanetwork/anchor@0.0.77", "", { "dependencies": { "@keetanetwork/currency-info": "1.2.5", "@keetanetwork/keetanet-client": "0.18.1", "typia": "9.5.0" } }, "sha512-ca8LSoSLxdiEoI1vNF6HVlDXJdaUJvWcfU78RiT3+T/0//qPPHKEoQo6n4HJJAq4XgkY5sct2FZhTMnu1KDhlw=="],
 
-    "@keetanetwork/asn1-napi-rs": ["@keetanetwork/asn1-napi-rs@1.2.3", "", {}, "sha512-3Uao9FFrzAl6SEMHMiTTF2IGqd1c7N9ZAkKECV0g9jrrqxg75yDYsFhbO2X/uYsZaAuGp0cYVoC6JJCTvp/z4A=="],
+    "@keetanetwork/asn1-napi-rs": ["@keetanetwork/asn1-napi-rs@1.2.4", "", {}, "sha512-wuCr8yghgmJqMTVb1Im1IW9sYljjXmcAU6sOV+AL6w3b5Sc82Z58wqOM7eZemoIhGlhWGw+UMq42x/tkX29v8A=="],
 
     "@keetanetwork/currency-info": ["@keetanetwork/currency-info@1.2.5", "", {}, "sha512-3IJz864AY46ng3Di84gSxqGV/DzzQzjJwOkm4BPefWkMYpA61/7411p5xCjzkFsC8mfR9ChXfI01m4xRgrKskw=="],
 
-    "@keetanetwork/keetanet-client": ["@keetanetwork/keetanet-client@0.18.8", "", { "dependencies": { "secp256k1": "5.0.1" }, "optionalDependencies": { "@google-cloud/logging": "11.2.0", "@keetanetwork/asn1-napi-rs": "1.2.3" } }, "sha512-HeLwaB2+NC96sz5y7Hf8cdJHoLfmXR4up5NTedsOjNHxYftlQHtbW0uWOQ3UisnDViM+0S6sp9ZQjqjEZz5Guw=="],
+    "@keetanetwork/keetanet-client": ["@keetanetwork/keetanet-client@0.19.7", "", { "dependencies": { "secp256k1": "5.0.1" }, "optionalDependencies": { "@google-cloud/logging": "11.2.0", "@keetanetwork/asn1-napi-rs": "1.2.4" } }, "sha512-PdWAre3x6MAZBi3iXEqM1ppDXyKPl/Plox33KkBYRvZdLnf3McLvRV9nUrZZ5FhSlAtf95xy38QW71Fs7684fA=="],
 
     "@near-js/crypto": ["@near-js/crypto@2.5.1", "", { "dependencies": { "@near-js/types": "2.5.1", "@near-js/utils": "2.5.1", "@noble/curves": "1.8.1", "@noble/hashes": "^1.7.1", "borsh": "1.0.0", "secp256k1": "5.0.1" } }, "sha512-Kb+bbnUrfvuzzed9hpLRpcIlCMOaQlw/7BxlZPCq8DggVaK1m0nKR1DHQs2cV0Q0WSKSk2UrFJho1dxeKL5alg=="],
 
@@ -1618,6 +1618,8 @@
 
     "@x402/hedera/@x402/core": ["@x402/core@2.28.0", "", { "dependencies": { "zod": "^3.24.2" } }, "sha512-Da/7zKxCKqpBoB4Msc9tFgkAv7tJTD8nG+DSSm+QdXAyJS4PQsmgVSKe17rDJTtlu0pwNbLcOje6MyQ6kaDkig=="],
 
+    "@x402/keeta/@keetanetwork/keetanet-client": ["@keetanetwork/keetanet-client@0.18.8", "", { "dependencies": { "secp256k1": "5.0.1" }, "optionalDependencies": { "@google-cloud/logging": "11.2.0", "@keetanetwork/asn1-napi-rs": "1.2.3" } }, "sha512-HeLwaB2+NC96sz5y7Hf8cdJHoLfmXR4up5NTedsOjNHxYftlQHtbW0uWOQ3UisnDViM+0S6sp9ZQjqjEZz5Guw=="],
+
     "@x402/keeta/@x402/core": ["@x402/core@2.32.0", "", { "dependencies": { "zod": "^4.6.6" } }, "sha512-HyS8vbaR3XP79EIATKGMt8eL0Ql46yrfVDrtv1Inmlx4qJl4NU61cJmTh/pSGOCJIeb7ETNhWR/GQ4XsWZcQIA=="],
 
     "@x402/near/@x402/core": ["@x402/core@2.32.0", "", { "dependencies": { "zod": "^4.6.6" } }, "sha512-HyS8vbaR3XP79EIATKGMt8eL0Ql46yrfVDrtv1Inmlx4qJl4NU61cJmTh/pSGOCJIeb7ETNhWR/GQ4XsWZcQIA=="],
@@ -1831,6 +1833,8 @@
     "@x402/concordium/@x402/core/zod": ["zod@3.25.76", "https://registry.npmmirror.com/zod/-/zod-3.25.76.tgz", {}, "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ=="],
 
     "@x402/hedera/@x402/core/zod": ["zod@3.25.76", "https://registry.npmmirror.com/zod/-/zod-3.25.76.tgz", {}, "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ=="],
+
+    "@x402/keeta/@keetanetwork/keetanet-client/@keetanetwork/asn1-napi-rs": ["@keetanetwork/asn1-napi-rs@1.2.3", "", {}, "sha512-3Uao9FFrzAl6SEMHMiTTF2IGqd1c7N9ZAkKECV0g9jrrqxg75yDYsFhbO2X/uYsZaAuGp0cYVoC6JJCTvp/z4A=="],
 
     "@x402/stellar/@x402/core/zod": ["zod@3.25.76", "https://registry.npmmirror.com/zod/-/zod-3.25.76.tgz", {}, "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ=="],
 
