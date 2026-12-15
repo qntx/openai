@@ -1,5 +1,5 @@
 {
   "title": "openai",
-  "description": "Documentation stub.",
-  "pages": ["index"]
+  "description": "Documentation for the X402-enabled OpenAI TypeScript client.",
+  "pages": ["index", "ccd"]
 }
