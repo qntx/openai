@@ -2,9 +2,9 @@
 
 # openai
 
-Drop-in OpenAI TypeScript client with transparent [x402](https://www.x402.org/) payment support.
+openai is a drop-in OpenAI TypeScript client with transparent [x402](https://www.x402.org/) payment support.
 
-See [notes/](notes/).
+User documentation lives in [docs/](docs/); contributor rules live in [AGENTS.md](AGENTS.md).
 
 ## License
 
