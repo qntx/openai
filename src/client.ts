@@ -136,9 +136,11 @@ export interface X402OpenAIOptions extends Omit<ClientOptions, "fetch"> {
  * Provide at least one of `evm`, `svm`, `aptos`, `avm`, `stellar`, `hedera`,
  * `near`, `xrpl`, `tvm`, `keeta`, `concordium`, or `x402Client`.
  *
- * Default `baseURL` is `https://llm.qntx.org/v1`.
- * All standard OpenAI constructor options (`baseURL`, `timeout`, `maxRetries`, …)
- * are forwarded transparently.
+ * Default `baseURL` is `https://llm.qntx.org/v1`. SDK retries default to 0 because
+ * every retried request that hits a 402 signs and may settle a new payment. Pass
+ * `maxRetries > 0` to opt in; a retry after a paid request (timeout, 408/409/429/5xx)
+ * can settle another payment, and the SDK also retries errors thrown by the payment
+ * fetch, such as a timeout or network error on the paid request.
  *
  * Call {@link X402OpenAI.close} (or `await using`) to release Keeta/TVM handles.
  *
@@ -178,6 +180,7 @@ export class X402OpenAI extends OpenAI {
       policies,
       paymentRequirementsSelector,
       x402Client: prebuilt,
+      maxRetries = 0,
       ...openaiOptions
     } = options;
     const payment = {
@@ -205,6 +208,7 @@ export class X402OpenAI extends OpenAI {
       apiKey: "x402",
       baseURL: DEFAULT_BASE_URL,
       ...openaiOptions,
+      maxRetries,
       fetch: lifecycle.fetch,
     });
 
