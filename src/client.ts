@@ -39,7 +39,12 @@ import type {
   TvmConfig,
   XrplConfig,
 } from "./chains/types.ts";
-import { assertPaymentOptions, buildX402Client, type BuiltClient } from "./payments.ts";
+import {
+  assertPaymentOptions,
+  buildX402Client,
+  type BuiltClient,
+  type PaymentSourceOptions,
+} from "./payments.ts";
 
 /** Default x402 LLM gateway URL. */
 const DEFAULT_BASE_URL = "https://llm.qntx.org/v1";
@@ -162,6 +167,7 @@ export interface X402OpenAIOptions extends Omit<ClientOptions, "fetch"> {
  */
 export class X402OpenAI extends OpenAI {
   readonly close: () => Promise<void>;
+  readonly #payment: PaymentSourceOptions;
 
   constructor(options: X402OpenAIOptions) {
     const {
@@ -213,6 +219,22 @@ export class X402OpenAI extends OpenAI {
     });
 
     this.close = lifecycle.close;
+    this.#payment = payment;
+  }
+
+  /**
+   * Creates a new `X402OpenAI` re-using this client's options — including its
+   * payment configuration — with `options` applied field-by-field as overrides.
+   *
+   * The copy owns an independent payment lifecycle: it stays usable after this
+   * client is closed, and closing it does not affect this client. Payment
+   * fields may be overridden like any other option and are re-validated by the
+   * constructor, so an override that is invalid there (for example `x402Client`
+   * combined with the existing chain keys) throws instead of silently producing
+   * a partially configured client. `maxRetries` stays `0` unless overridden.
+   */
+  override withOptions(options: Partial<X402OpenAIOptions>): this {
+    return super.withOptions({ ...this.#payment, ...options });
   }
 
   [Symbol.asyncDispose](): Promise<void> {
