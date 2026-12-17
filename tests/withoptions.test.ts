@@ -1,5 +1,7 @@
 import { x402Client, type SchemeNetworkClient } from "@x402/fetch";
+import { APIConnectionError } from "openai";
 import { afterEach, describe, expect, it } from "vite-plus/test";
+import type { X402OpenAIOptions } from "../src/client.ts";
 import { X402OpenAI } from "../src/client.ts";
 
 const NETWORK = "eip155:8453";
@@ -58,7 +60,21 @@ describe("X402OpenAI.withOptions", () => {
     expect(signatures()).toBe(1);
     expect(counts.paidCalls).toBe(1);
     await copy.close();
-    await expect(client.models.list()).rejects.toThrow();
+    const error = await rejectionOf(client.models.list());
+    expect(error).toBeInstanceOf(APIConnectionError);
+    const cause = (error as APIConnectionError).cause;
+    expect(cause).toBeInstanceOf(Error);
+    expect((cause as Error).message).toBe("X402OpenAI is closed");
+  });
+
+  it("keeps the original usable after the copy is closed", async () => {
+    const { client: paymentClient, signatures } = createPaymentClient();
+    installFetch([modelsList]);
+    const client = new X402OpenAI({ x402Client: paymentClient, timeout: 1_000 });
+    const copy = client.withOptions({});
+    await copy.close();
+    await expect(client.models.list()).resolves.toBeDefined();
+    expect(signatures()).toBe(1);
   });
 
   it("withOptions on a closed client still produces a usable copy", async () => {
@@ -92,6 +108,27 @@ describe("X402OpenAI.withOptions", () => {
     expect(second.signatures()).toBe(1);
     expect(first.signatures()).toBe(0);
     expect(counts.paidCalls).toBe(1);
+  });
+
+  it("allows replacing chain keys with a pre-built x402Client", async () => {
+    const { client: paymentClient, signatures } = createPaymentClient();
+    const counts = installFetch([modelsList]);
+    const client = new X402OpenAI({ evm: EVM_KEY, timeout: 1_000 });
+    const copy = client.withOptions({ evm: undefined, x402Client: paymentClient });
+    await expect(copy.models.list()).resolves.toBeDefined();
+    expect(signatures()).toBe(1);
+    expect(counts.paidCalls).toBe(1);
+  });
+
+  it("rejects a provider override instead of producing an unpaid copy", () => {
+    const client = new X402OpenAI({ evm: EVM_KEY });
+    expect(() =>
+      client.withOptions({
+        provider: {},
+        apiKey: undefined,
+        baseURL: undefined,
+      } as Partial<X402OpenAIOptions>),
+    ).toThrow("'provider' is not supported");
   });
 });
 
@@ -162,4 +199,13 @@ function modelsList(): Response {
     status: 200,
     headers: { "content-type": "application/json" },
   });
+}
+
+async function rejectionOf(promise: PromiseLike<unknown>): Promise<unknown> {
+  try {
+    await promise;
+  } catch (error) {
+    return error;
+  }
+  throw new Error("Expected request to reject");
 }

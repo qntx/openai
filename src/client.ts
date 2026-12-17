@@ -53,7 +53,7 @@ const DEFAULT_BASE_URL = "https://llm.qntx.org/v1";
 export type SpendControls = Exclude<NonNullable<x402ClientConfig["spendControls"]>, false>;
 
 /** x402-specific options on top of the standard OpenAI client options. */
-export interface X402OpenAIOptions extends Omit<ClientOptions, "fetch"> {
+export interface X402OpenAIOptions extends Omit<ClientOptions, "fetch" | "provider"> {
   /** EVM secp256k1 private key (`0x` hex), or `{ privateKey, rpcUrl? }`. Registers `exact` and `upto`. */
   evm?: `0x${string}` | EvmConfig;
   /** Solana base58 secret key, or `{ privateKey, rpcUrl? }`. Registers `exact` and `upto`. */
@@ -186,9 +186,15 @@ export class X402OpenAI extends OpenAI {
       policies,
       paymentRequirementsSelector,
       x402Client: prebuilt,
+      provider,
       maxRetries = 0,
       ...openaiOptions
-    } = options;
+    } = options as X402OpenAIOptions & Pick<ClientOptions, "provider">;
+    if (provider != null) {
+      throw new Error(
+        "'provider' is not supported by X402OpenAI: a provider runtime controls auth, base URL, and fetch, which conflicts with the x402 payment lifecycle.",
+      );
+    }
     const payment = {
       evm,
       svm,
@@ -230,8 +236,9 @@ export class X402OpenAI extends OpenAI {
    * client is closed, and closing it does not affect this client. Payment
    * fields may be overridden like any other option and are re-validated by the
    * constructor, so an override that is invalid there (for example `x402Client`
-   * combined with the existing chain keys) throws instead of silently producing
-   * a partially configured client. `maxRetries` stays `0` unless overridden.
+   * combined with the existing chain keys, or any `provider` value) throws
+   * instead of silently producing a partially configured client. `maxRetries`
+   * stays `0` unless overridden.
    */
   override withOptions(options: Partial<X402OpenAIOptions>): this {
     return super.withOptions({ ...this.#payment, ...options });
