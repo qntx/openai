@@ -39,7 +39,12 @@ import type {
   TvmConfig,
   XrplConfig,
 } from "./chains/types.ts";
-import { assertPaymentOptions, buildX402Client, type BuiltClient } from "./payments.ts";
+import {
+  assertPaymentOptions,
+  buildX402Client,
+  type BuiltClient,
+  type PaymentSourceOptions,
+} from "./payments.ts";
 
 /** Default x402 LLM gateway URL. */
 const DEFAULT_BASE_URL = "https://llm.qntx.org/v1";
@@ -48,7 +53,7 @@ const DEFAULT_BASE_URL = "https://llm.qntx.org/v1";
 export type SpendControls = Exclude<NonNullable<x402ClientConfig["spendControls"]>, false>;
 
 /** x402-specific options on top of the standard OpenAI client options. */
-export interface X402OpenAIOptions extends Omit<ClientOptions, "fetch"> {
+export interface X402OpenAIOptions extends Omit<ClientOptions, "fetch" | "provider"> {
   /** EVM secp256k1 private key (`0x` hex), or `{ privateKey, rpcUrl? }`. Registers `exact` and `upto`. */
   evm?: `0x${string}` | EvmConfig;
   /** Solana base58 secret key, or `{ privateKey, rpcUrl? }`. Registers `exact` and `upto`. */
@@ -162,6 +167,7 @@ export interface X402OpenAIOptions extends Omit<ClientOptions, "fetch"> {
  */
 export class X402OpenAI extends OpenAI {
   readonly close: () => Promise<void>;
+  readonly #payment: PaymentSourceOptions;
 
   constructor(options: X402OpenAIOptions) {
     const {
@@ -180,9 +186,15 @@ export class X402OpenAI extends OpenAI {
       policies,
       paymentRequirementsSelector,
       x402Client: prebuilt,
+      provider,
       maxRetries = 0,
       ...openaiOptions
-    } = options;
+    } = options as X402OpenAIOptions & Pick<ClientOptions, "provider">;
+    if (provider != null) {
+      throw new Error(
+        "'provider' is not supported by X402OpenAI: a provider runtime controls auth, base URL, and fetch, which conflicts with the x402 payment lifecycle.",
+      );
+    }
     const payment = {
       evm,
       svm,
@@ -213,6 +225,23 @@ export class X402OpenAI extends OpenAI {
     });
 
     this.close = lifecycle.close;
+    this.#payment = payment;
+  }
+
+  /**
+   * Creates a new `X402OpenAI` re-using this client's options — including its
+   * payment configuration — with `options` applied field-by-field as overrides.
+   *
+   * The copy owns an independent payment lifecycle: it stays usable after this
+   * client is closed, and closing it does not affect this client. Payment
+   * fields may be overridden like any other option and are re-validated by the
+   * constructor, so an override that is invalid there (for example `x402Client`
+   * combined with the existing chain keys, or any `provider` value) throws
+   * instead of silently producing a partially configured client. `maxRetries`
+   * stays `0` unless overridden.
+   */
+  override withOptions(options: Partial<X402OpenAIOptions>): this {
+    return super.withOptions({ ...this.#payment, ...options });
   }
 
   [Symbol.asyncDispose](): Promise<void> {
