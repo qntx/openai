@@ -65,7 +65,7 @@
     "typescript": "^7.0.2",
     "viem": "^2.56.0",
     "vite-plus": "^1.7.0",
-    "xrpl": "^5.1.0"
+    "xrpl": "^6.0.0"
   },
   "peerDependencies": {
     "@concordium/web-sdk": "^12.0.2",
@@ -86,7 +86,7 @@
     "@x402/xrpl": "^2.23.0",
     "typescript": "^7.0.2",
     "viem": "^2.48.11",
-    "xrpl": "^5.1.0"
+    "xrpl": "^6.0.0"
   },
   "peerDependenciesMeta": {
     "@concordium/web-sdk": {
