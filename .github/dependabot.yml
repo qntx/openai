@@ -15,6 +15,11 @@ updates:
       bun-minor-patch:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    ignore:
+      # x402/keeta 2.35 still requires @keetanetwork/keetanet-client ^0.18.1;
+      # its signer types are incompatible with a separately installed 0.19 copy.
+      - dependency-name: "@keetanetwork/keetanet-client"
+        versions: ["^0.19.0"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
