@@ -20,6 +20,11 @@ updates:
       # its signer types are incompatible with a separately installed 0.19 copy.
       - dependency-name: "@keetanetwork/keetanet-client"
         versions: ["^0.19.0"]
+      # @x402/xrpl 2.35 (latest) embeds xrpl ^4.6.0 and types
+      # createXrplWalletSigner against that copy; xrpl 6 makes the
+      # Wallet/Transaction types incompatible in the payment signing path.
+      - dependency-name: "xrpl"
+        versions: ["^6.0.0"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
