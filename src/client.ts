@@ -257,7 +257,6 @@ function createX402Lifecycle(options: Parameters<typeof buildX402Client>[0]): {
 } {
   let closed = false;
   let built: Promise<BuiltClient> | undefined;
-  let wrappedFetch: FetchFn | undefined;
 
   return {
     fetch: async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
@@ -269,7 +268,13 @@ function createX402Lifecycle(options: Parameters<typeof buildX402Client>[0]): {
       if (closed) {
         throw new Error("X402OpenAI is closed");
       }
-      wrappedFetch ??= wrapFetchWithPayment(globalThis.fetch, client) as FetchFn;
+      // Node can collect the abort controllers linking x402's nested Request clones.
+      // Forward this SDK attempt's signal directly to every fetch, including paid replays.
+      const { fetch } = globalThis;
+      const wrappedFetch = wrapFetchWithPayment(
+        (request, options) => fetch(request, { ...options, signal: init?.signal }),
+        client,
+      );
       return wrappedFetch(input, init);
     },
     close: async () => {

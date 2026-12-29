@@ -1,14 +1,16 @@
 import { x402Client, type SchemeNetworkClient } from "@x402/fetch";
 import { APIConnectionTimeoutError, APIError, InternalServerError } from "openai";
-import { afterEach, describe, expect, it } from "vite-plus/test";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { X402OpenAI } from "../src/client.ts";
 
 const NETWORK = "eip155:8453";
 const USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
+const REQUEST_TIMEOUT = 50;
 const originalFetch = globalThis.fetch;
 
 afterEach(() => {
   globalThis.fetch = originalFetch;
+  vi.useRealTimers();
 });
 
 describe("X402OpenAI retries", () => {
@@ -20,11 +22,19 @@ describe("X402OpenAI retries", () => {
   });
 
   it("paid request timeout signs once and reaches the caller", async () => {
-    const harness = createHarness([hangUntilAbort]);
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const harness = createHarness([
+      (signal) => {
+        vi.advanceTimersByTime(REQUEST_TIMEOUT);
+        signal.throwIfAborted();
+        return modelsList();
+      },
+    ]);
     const error = await rejectionOf(harness.client.models.list());
     expect(error).toBeInstanceOf(APIConnectionTimeoutError);
     expect(harness.signatures()).toBe(1);
-    expect(harness.counts.fetchCalls).toBe(2);
+    expect(harness.fetchSignals).toHaveLength(2);
+    expect(harness.fetchSignals[1]).toBe(harness.fetchSignals[0]);
   });
 
   it("paid request 503 signs once and reaches the caller", async () => {
@@ -33,7 +43,7 @@ describe("X402OpenAI retries", () => {
     expect(error).toBeInstanceOf(InternalServerError);
     expect((error as APIError).status).toBe(503);
     expect(harness.signatures()).toBe(1);
-    expect(harness.counts.fetchCalls).toBe(2);
+    expect(harness.fetchSignals).toHaveLength(2);
   });
 
   it("explicit maxRetries 2 can sign again", async () => {
@@ -42,7 +52,8 @@ describe("X402OpenAI retries", () => {
     expect(error).toBeInstanceOf(InternalServerError);
     expect((error as APIError).status).toBe(503);
     expect(harness.signatures()).toBe(3);
-    expect(harness.counts.fetchCalls).toBe(6);
+    expect(harness.fetchSignals).toHaveLength(6);
+    expect(harness.fetchSignals[2]).not.toBe(harness.fetchSignals[0]);
   });
 
   it("paid 402 returns without a second signature", async () => {
@@ -51,7 +62,7 @@ describe("X402OpenAI retries", () => {
     expect(error).toBeInstanceOf(APIError);
     expect((error as APIError).status).toBe(402);
     expect(harness.signatures()).toBe(1);
-    expect(harness.counts.fetchCalls).toBe(2);
+    expect(harness.fetchSignals).toHaveLength(2);
   });
 
   it("recovered result re-signs once", async () => {
@@ -61,26 +72,26 @@ describe("X402OpenAI retries", () => {
       hookCalls += 1;
       return hookCalls === 1 ? { recovered: true as const } : undefined;
     });
-    const counts = installFetch([plainPaymentRequired, modelsList]);
+    const fetchSignals = installFetch([plainPaymentRequired, modelsList]);
     const client = new X402OpenAI({ x402Client: paymentClient, timeout: 1_000 });
 
     await expect(client.models.list()).resolves.toBeDefined();
     expect(signatures()).toBe(2);
-    expect(counts.fetchCalls).toBe(3);
+    expect(fetchSignals).toHaveLength(3);
   });
 });
 
-type PaidStep = (request: Request) => Response | Promise<Response>;
+type PaidStep = (signal: AbortSignal) => Response | Promise<Response>;
 
 function createHarness(steps: PaidStep[], options: { maxRetries?: number } = {}) {
   const { client: paymentClient, signatures } = createPaymentClient();
-  const counts = installFetch(steps);
+  const fetchSignals = installFetch(steps);
   const client = new X402OpenAI({
     x402Client: paymentClient,
-    timeout: 50,
+    timeout: REQUEST_TIMEOUT,
     ...options,
   });
-  return { client, counts, signatures };
+  return { client, fetchSignals, signatures };
 }
 
 function createPaymentClient() {
@@ -104,18 +115,19 @@ function createPaymentClient() {
 }
 
 function installFetch(steps: PaidStep[]) {
-  const counts = { fetchCalls: 0, paidCalls: 0 };
+  const signals: AbortSignal[] = [];
+  let paidCalls = 0;
   globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
-    counts.fetchCalls += 1;
     const request = input instanceof Request ? input : new Request(input, init);
+    const signal = init?.signal ?? request.signal;
+    signals.push(signal);
     if (!request.headers.has("PAYMENT-SIGNATURE") && !request.headers.has("X-PAYMENT")) {
       return initialPaymentRequired();
     }
-    counts.paidCalls += 1;
-    const step = steps[Math.min(counts.paidCalls - 1, steps.length - 1)]!;
-    return step(request);
+    const step = steps[Math.min(paidCalls++, steps.length - 1)]!;
+    return step(signal);
   }) as typeof fetch;
-  return counts;
+  return signals;
 }
 
 function initialPaymentRequired(): Response {
@@ -161,17 +173,6 @@ function modelsList(): Response {
   return new Response(JSON.stringify({ object: "list", data: [] }), {
     status: 200,
     headers: { "content-type": "application/json" },
-  });
-}
-
-function hangUntilAbort(request: Request): Promise<Response> {
-  return new Promise((_resolve, reject) => {
-    const abort = () => reject(new DOMException("The operation was aborted", "AbortError"));
-    if (request.signal.aborted) {
-      abort();
-      return;
-    }
-    request.signal.addEventListener("abort", abort, { once: true });
   });
 }
 
