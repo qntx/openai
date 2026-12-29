@@ -204,6 +204,16 @@ describe("X402OpenAI", () => {
     ).toThrow("Cannot combine");
   });
 
+  it("rejects the provider option at runtime", () => {
+    expect(
+      () =>
+        new X402OpenAI({
+          evm: "0x1" as `0x${string}`,
+          provider: {},
+        } as X402OpenAIOptions),
+    ).toThrow("'provider' is not supported");
+  });
+
   it("accepts a pre-built x402Client alone", () => {
     const client = new X402OpenAI({ x402Client: new x402Client() });
     expect(client).toBeInstanceOf(X402OpenAI);
